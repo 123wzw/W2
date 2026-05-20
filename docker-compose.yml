@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: data-acquisition-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_PATH=/data/sensor_data.db
+      - WS_TOKEN=your-secret-token-here
+    volumes:
+      - db_data:/data
+    restart: unless-stopped
+    networks:
+      - app-network
+
+volumes:
+  db_data:
+
+networks:
+  app-network:
+    driver: bridge
